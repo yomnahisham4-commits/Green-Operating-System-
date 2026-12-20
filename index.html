@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive introduction to Green Operating Systems and energy-aware scheduling.">
+<title>Green OS | Smarter Energy Management</title>
+<style>
+:root{--navy:#0b2638;--blue:#147ca0;--green:#16865d;--mint:#e7f6ef;--ice:#eaf5fa;--ink:#183444;--muted:#5b7180;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f7fbfc;line-height:1.75}
+header{background:linear-gradient(120deg,#0b2638,#11617b 60%,#16865d);color:white;padding:22px max(6vw,20px) 70px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.brand{font-size:1.2rem;font-weight:bold;letter-spacing:.4px}nav a{color:#e7f6ef;text-decoration:none;margin-left:18px;font-size:.95rem}
+.hero{max-width:1100px;margin:65px auto 0}.tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff55;padding:5px 14px;border-radius:30px;font-size:.9rem}
+h1{font-size:clamp(2.2rem,6vw,4.5rem);line-height:1.12;margin:18px 0}.hero p{font-size:1.15rem;max-width:760px;color:#e1f3f7}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-block;padding:11px 20px;border-radius:12px;text-decoration:none;font-weight:bold;background:#fff;color:var(--navy)}.btn.alt{background:#ffffff18;color:white;border:1px solid #ffffff70}
+main{max-width:1100px;margin:auto;padding:0 22px}.section{padding:62px 0}.eyebrow{color:var(--green);font-weight:bold}.section h2{font-size:2rem;color:var(--navy);margin:5px 0 14px}.lead{color:var(--muted);max-width:850px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:25px}.card{background:white;border:1px solid #dce9ec;border-radius:18px;padding:22px;box-shadow:0 8px 25px #0b26380b}.card h3{margin:0 0 8px;color:var(--blue)}.icon{font-size:1.8rem}
+.flow{display:flex;align-items:stretch;justify-content:center;gap:10px;flex-wrap:wrap;margin:28px 0}.step{background:var(--ice);border:1px solid #c9e1e9;border-radius:14px;padding:16px;min-width:145px;text-align:center;flex:1}.arrow{align-self:center;color:var(--green);font-size:1.5rem;font-weight:bold}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}.panel{padding:24px;border-radius:18px}.green{background:var(--mint)}.blue{background:var(--ice)}
+ul{padding-left:22px}.demo{background:var(--navy);color:white;border-radius:22px;padding:28px;margin-top:20px}.demo h3{margin-top:0}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.controls button{border:0;border-radius:10px;padding:10px 15px;cursor:pointer;font-weight:bold;background:#e7f6ef;color:#0b3a36}.meter{height:18px;background:#ffffff25;border-radius:20px;overflow:hidden;margin:10px 0}.meter span{display:block;height:100%;width:50%;background:linear-gradient(90deg,#25c78a,#58b8df);transition:width .35s}.note{font-size:.9rem;color:#c9e1e9}
+table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden;margin-top:20px}th,td{padding:13px;text-align:left;border-bottom:1px solid #e3ecee}th{background:#eaf5fa;color:#0b4055}
+footer{background:#0b2638;color:#d9e9ef;text-align:center;padding:28px;margin-top:45px}footer small{color:#a9c4cf}
+@media(max-width:600px){nav .links{width:100%}nav a{margin-left:0;margin-right:14px}.hero{margin-top:40px}.section{padding:42px 0}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="brand">🌱 GREEN OS</div><div class="links"><a href="#idea">The Idea</a><a href="#how">How It Works</a><a href="#concepts">Key Techniques</a><a href="#demo">Interactive Demo</a></div></nav>
+<div class="hero">
+<span class="tag">Operating Systems • Energy-Aware Scheduling</span>
+<h1>An operating system that thinks about energy — not just performance.</h1>
+<p>Green OS is an approach to managing a device's resources intelligently. Its goal is to reduce energy consumption while maintaining suitable performance and a responsive user experience.</p>
+<div class="actions"><a class="btn" href="#idea">Explore the Idea</a><a class="btn alt" href="#demo">Try the Simulation</a></div>
+</div>
+</header>
+<main>
+<section class="section" id="idea">
+<span class="eyebrow">01 — THE CORE IDEA</span><h2>What Is a Green Operating System?</h2>
+<p class="lead">A Green Operating System uses resource-management policies to reduce wasted energy. It manages the processor, tasks, and low-power states intelligently. This does not mean simply turning applications off or making a device slow; it means choosing the right resources and performance level for each task.</p>
+<div class="grid">
+<div class="card"><div class="icon">⚡</div><h3>Lower Energy Use</h3><p>Reduce electricity consumption when the device does not need its full processing capability.</p></div>
+<div class="card"><div class="icon">⚖️</div><h3>Smart Balance</h3><p>Balance battery life, processing performance, and system responsiveness.</p></div>
+<div class="card"><div class="icon">🧠</div><h3>Resource Management</h3><p>Select suitable CPU cores, schedule tasks, and use low-power states when possible.</p></div>
+</div>
+</section>
+<section class="section" id="how">
+<span class="eyebrow">02 — HOW IT WORKS</span><h2>How Does the System Make Energy-Saving Decisions?</h2>
+<p class="lead">The process can be simplified into four connected steps:</p>
+<div class="flow">
+<div class="step"><b>1. Applications</b><br>Generate tasks with different workload levels.</div><div class="arrow">→</div>
+<div class="step"><b>2. Scheduler</b><br>Checks tasks and their resource requirements.</div><div class="arrow">→</div>
+<div class="step"><b>3. Power Policy</b><br>Selects a frequency, CPU core, or idle state.</div><div class="arrow">→</div>
+<div class="step"><b>4. Processor</b><br>Executes the work using an appropriate power level.</div>
+</div>
+<div class="split">
+<div class="panel green"><h3>When the Workload Is Light</h3><p>The system may run simple tasks on an energy-efficient core, lower the CPU frequency, or place the processor in an idle state when no work is ready.</p></div>
+<div class="panel blue"><h3>When the Workload Is Heavy</h3><p>The system can increase processing capacity or use a more powerful core to prevent important tasks from being delayed and keep the device responsive.</p></div>
+</div>
+</section>
+<section class="section" id="concepts">
+<span class="eyebrow">03 — KEY TECHNIQUES</span><h2>Which Techniques Help Save Energy?</h2>
+<div class="grid">
+<div class="card"><h3>CPU Scheduling</h3><p>Decides which task runs, when it runs, and which CPU core executes it. Energy-aware scheduling considers energy cost as well as performance.</p></div>
+<div class="card"><h3>DVFS</h3><p><b>Dynamic Voltage and Frequency Scaling</b> changes the processor's voltage and frequency according to demand. A lighter workload may allow a lower frequency, while a heavier workload may require more performance.</p></div>
+<div class="card"><h3>CPU Sleep States</h3><p>When no tasks are ready, the processor can enter an idle state. Deeper idle states usually save more energy, but may take longer to exit.</p></div>
+<div class="card"><h3>Workload Placement</h3><p>Places tasks on suitable CPU cores: lighter tasks may use energy-efficient cores, while demanding tasks can use high-performance cores when needed.</p></div>
+</div>
+</section>
+<section class="section">
+<span class="eyebrow">04 — OPERATING SYSTEM CONNECTION</span><h2>Why Is This an Operating Systems Topic?</h2>
+<div class="split">
+<div class="panel green"><h3>Process and CPU Management</h3><p>The scheduler chooses the order in which processes run and how they are distributed. It can also take energy consumption into account.</p></div>
+<div class="panel blue"><h3>Power and Device Management</h3><p>The operating system manages CPU frequency, processor idle states, and some device power states in cooperation with hardware and drivers.</p></div>
+</div>
+</section>
+<section class="section">
+<span class="eyebrow">05 — REAL-WORLD EXAMPLES</span><h2>Where Can We See These Ideas Today?</h2>
+<div class="grid">
+<div class="card"><h3>Linux</h3><p>On supported systems, Linux provides mechanisms such as Energy-Aware Scheduling, CPUFreq, and CPUIdle.</p></div>
+<div class="card"><h3>Android</h3><p>Doze helps defer some background activities and network access when a device has been unused for a period of time.</p></div>
+<div class="card"><h3>Mobile Devices</h3><p>Many mobile processors combine different types of CPU cores and multiple power states to balance performance and battery life.</p></div>
+</div>
+</section>
+<section class="section" id="demo">
+<span class="eyebrow">06 — TRY IT YOURSELF</span><h2>A Simple Simulation of a Power Decision</h2>
+<p class="lead">Choose a workload level and see how the system's policy might change. This is an educational simulation, not a real measurement of your device's energy use.</p>
+<div class="demo">
+<h3 id="loadTitle">Workload: Medium</h3>
+<div class="controls"><button onclick="setLoad('low')">Low Workload</button><button onclick="setLoad('medium')">Medium Workload</button><button onclick="setLoad('high')">High Workload</button></div>
+<p id="decision">The system selects a medium frequency to maintain good responsiveness with moderate energy use.</p>
+<p>Illustrative energy-use level</p><div class="meter"><span id="bar"></span></div>
+<p class="note" id="powerLabel">Illustrative level: 50% — values are not real measurements.</p>
+</div>
+</section>
+<section class="section">
+<span class="eyebrow">07 — EVALUATION</span><h2>Benefits and Challenges</h2>
+<table><thead><tr><th>Benefits</th><th>Challenges</th></tr></thead><tbody>
+<tr><td>Can extend battery life.</td><td>Performance may decrease if frequency is reduced too much.</td></tr>
+<tr><td>Can reduce wasted energy and heat.</td><td>Deeper idle states may increase wake-up latency.</td></tr>
+<tr><td>Can use processor resources more efficiently.</td><td>Available capabilities vary by processor, drivers, and device.</td></tr>
+</tbody></table>
+<p class="lead">The goal is not to make a system always use the least possible energy. The goal is to complete the required work efficiently without sacrificing responsiveness or reliability.</p>
+</section>
+<section class="section">
+<span class="eyebrow">08 — CONCLUSION</span><h2>Green OS = Suitable Performance + Less Energy</h2>
+<p class="lead">Through energy-aware scheduling, CPU frequency scaling, and processor idle states, an operating system can reduce energy use when the workload allows it and increase performance when necessary.</p>
+</section>
+</main>
+<footer><b>GREEN OS — Energy-Aware Scheduling</b><br>Prepared by: Yomna Hisham Al-Obidiyen &amp; Sajeda Ziad Ahmed<br><small>Educational project for the Operating Systems course</small></footer>
+<script>
+function setLoad(level){
+ const title=document.getElementById('loadTitle'), decision=document.getElementById('decision'), bar=document.getElementById('bar'), label=document.getElementById('powerLabel');
+ const data={
+ low:['Workload: Low','The system may use a lower frequency or an energy-efficient core, and the processor may enter an idle state when no tasks are ready.','25%','25%'],
+ medium:['Workload: Medium','The system selects a medium frequency to maintain good responsiveness with moderate energy use.','50%','50%'],
+ high:['Workload: High','The system increases performance or selects a more powerful core to complete demanding tasks quickly, using more energy.','85%','85%']
+ }[level];
+ title.textContent=data[0];decision.textContent=data[1];bar.style.width=data[2];label.textContent='Illustrative level: '+data[3]+' — values are not real measurements.';
+}
+</script>
+</body></html>
